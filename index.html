@@ -36,7 +36,7 @@ let language="en";
 function setLanguage(lang){
  language=lang==="ru"?"ru":"en";
  document.documentElement.lang=language;
- document.title=language==="ru"?"OSM RankHub — Макет":"OSM RankHub — Preview";
+ document.title=dataset.demo?(language==="ru"?"OSM RankHub — Макет":"OSM RankHub — Preview"):"OSM RankHub";
  document.querySelectorAll("[data-en][data-ru]").forEach(el=>{el.textContent=el.dataset[language]});
  document.querySelectorAll("[data-lang]").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.lang===language)));
  q.placeholder=language==="ru"?"Поиск менеджера…":"Search manager…";
@@ -45,6 +45,11 @@ function setLanguage(lang){
  document.querySelector(".lang-switch").setAttribute("aria-label",language==="ru"?"Язык":"Language");
  document.querySelector(".art").setAttribute("aria-label",language==="ru"?"Макет логотипа: металлическая R":"Concept logo: metallic R");
  try{localStorage.setItem("rankhub-language",language)}catch(e){}
+ if(!dataset.demo){
+ document.querySelector(".nav-end .pill").textContent="WEO OSM RATING";
+ document.querySelector("#news .demo").textContent=language==="ru"?"Новости":"News";
+ document.querySelector("#news .card p").textContent=language==="ru"?"Здесь будут публиковаться новости рейтинга и турниров.":"Ranking and tournament news will appear here.";
+ }
  refreshHeader(); render();
 }
 function countryName(code){
